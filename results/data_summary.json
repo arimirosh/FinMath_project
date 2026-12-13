@@ -1,0 +1,26 @@
+{
+  "source": "https://fred.stlouisfed.org/series/SP500",
+  "instrument": "S&P 500 price index, no dividends",
+  "file_sha256": "dccb95ab96084c715bca3812dc8402883a67dbc4e7be5a0c697893701ac792af",
+  "train_start": "2020-01-02",
+  "train_end": "2023-12-29",
+  "train_n": 1006,
+  "validation_start": "2024-01-02",
+  "validation_end": "2025-12-31",
+  "validation_n": 502,
+  "train": {
+    "vol": 0.23114940800665937,
+    "excess_kurtosis": 12.801018906177525,
+    "acf1": -0.195851390374026,
+    "abs_acf5": 0.37796113243718676,
+    "leverage": -0.10280771762886914
+  },
+  "validation": {
+    "vol": 0.15922397005223796,
+    "excess_kurtosis": 16.99907012001059,
+    "acf1": -0.06107304139840187,
+    "abs_acf5": 0.17951275662007352,
+    "leverage": -0.11999022507301124
+  },
+  "analysis_plan_sha256": "3363839fa42c97c49fd7570c9747f5eb826341d7832c81f94ce8347b7f1dcc3c"
+}

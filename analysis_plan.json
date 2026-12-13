@@ -1,0 +1,15 @@
+{
+  "created": "2026-12-12", "status": "fixed before calibration and production simulations; local protocol, not external preregistration",
+  "AI_attribution": "OpenAI Codex was used as an assistant to explain tools and libraries (numpy, scipy, statistical tests, git) and to help with debugging; the model, hypotheses and analysis were designed by the team. This field was edited on 2026-12-13, after the production runs; see README, section 'Integrity of the analysis plan'.",
+  "alpha": 0.05, "replications_per_configuration": 40,
+  "steps": 1500, "burn": 300, "agents": 120,
+  "H1": {"prediction": "Universal option access increases mean change in Gini", "H0": "E[dG_all] <= E[dG_off]", "H1": "E[dG_all] > E[dG_off]", "test": "one-sided Welch t-test, independent runs", "effect": "mean difference with two-sided 95% Welch CI"},
+  "H2": {"prediction": "Restricting option purchases to initially richest 20% of nondealers increases inequality relative to universal access", "H0": "dG_rich and dG_all have identical distributions", "H1": "dG_rich is stochastically larger", "test": "one-sided Mann-Whitney U", "effect": "probability of superiority U/(n*m), independent-run bootstrap 95% CI; not a median test"},
+  "H3": {"prediction": "Option trading increases dealers' wealth share change", "H0": "E[dShare_all] <= E[dShare_off]", "H1": "E[dShare_all] > E[dShare_off]", "test": "one-sided Welch t-test, independent runs", "effect": "mean difference with two-sided 95% Welch CI"},
+  "multiple_testing": "Holm across H1-H3; separately Holm across five sensitivity comparisons",
+  "sensitivity": {"parameter":"buyer premium budget fraction beta", "values":[0.01,0.025,0.05,0.075,0.10],"reference":"off", "baseline":0.05},
+  "calibration": "S&P 500 FRED daily closes 2020-01-02 to 2023-12-29; tune impact only on annualized return volatility; validation 2024-2025. Grid 0.5,1,2,3,4,6,8 with 5 separate calibration seeds each. Choose minimum squared log volatility error. Do not inspect hypothesis outcomes to choose parameters.",
+  "randomness": "Separate seed ranges for calibration, off, all, rich and each sensitivity configuration; no common random numbers in reported independent tests",
+  "diagnostics": "Report Shapiro-Wilk and skewness of replication summaries as diagnostics, not gates selecting tests; bootstrap intervals as robustness; report all results even opposite to predictions",
+  "scope": "European bull call spread; BS quotes with endogenous EWMA volatility; positive wealth, collateralized sellers; no Heston or Leland implementation or extra-credit claim"
+}
